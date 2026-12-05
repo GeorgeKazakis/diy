@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DIY Shop – Handmade Decorations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img class="brand__logo" src="assets/logo.png" alt="DIY GR" width="52" height="52">
+      <span class="brand__name">Handmade Decorations</span>
+    </a>
+    <nav class="site-nav" aria-label="Κύριο μενού">
+      <a class="site-nav__link is-active" href="/">Αρχική</a>
+      <a class="site-nav__link" href="#categories">Κατηγορίες</a>
+      <a class="site-nav__link" href="#">Σχετικά</a>
+      <a class="site-nav__link" href="#">Επικοινωνία</a>
+      <a class="site-nav__cart" href="#" aria-label="Καλάθι">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__content">
+        <p class="hero__eyebrow">HANDMADE · DIY ΥΛΙΚΑ</p>
+        <h1 class="hero__title">Φτιάξε τις δικές σου μπομπονιέρες &amp; διακοσμητικά</h1>
+        <p class="hero__text">Σκόνη πορσελάνης, κεριά, καλούπια και ό,τι άλλο χρειάζεσαι — εύκολα, στο σπίτι σου.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#categories">Δες τα υλικά</a>
+          <a class="btn btn--secondary" href="#categories">Κατηγορίες</a>
+        </div>
+        <ul class="hero__perks">
+          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Δωρεάν αποστολή άνω των 60€</li>
+          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ασφαλείς πληρωμές</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="categories" id="categories">
+      <div class="categories__head">
+        <h2 class="categories__title">Υλικά κατασκευών</h2>
+        <a class="categories__all" href="#">Όλες οι κατηγορίες →</a>
+      </div>
+      <div class="categories__grid">
+        <a class="category" href="#">
+          <div class="category__tile"><img src="assets/cat-porcelain.jpg" alt="" loading="lazy" width="600" height="600"></div>
+          <span class="category__name">Σκόνη Πορσελάνης</span>
+          <span class="category__desc">Για χύτευση σε καλούπια, με υφή και όψη πορσελάνης</span>
+        </a>
+        <a class="category" href="#">
+          <div class="category__tile"><img src="assets/cat-wax.jpg" alt="" loading="lazy" width="600" height="600"></div>
+          <span class="category__name">Κερί</span>
+          <span class="category__desc">Φυτικά κεριά: σκληρό, μαλακό, μέτριο</span>
+        </a>
+        <a class="category" href="#">
+          <div class="category__tile"><img src="assets/cat-molds.jpg" alt="" loading="lazy" width="600" height="600"></div>
+          <span class="category__name">Καλούπια</span>
+          <span class="category__desc">Καλούπια σιλικόνης για μπομπονιέρες και διακοσμητικά</span>
+        </a>
+        <a class="category" href="#">
+          <div class="category__tile"><img src="assets/cat-silicone.jpg" alt="" loading="lazy" width="600" height="600"></div>
+          <span class="category__name">Σιλικόνη καλουπιών</span>
+          <span class="category__desc">Για να φτιάξεις τα δικά σου καλούπια</span>
+        </a>
+        <a class="category" href="#">
+          <div class="category__tile"><img src="assets/cat-tools.jpg" alt="" loading="lazy" width="600" height="600"></div>
+          <span class="category__name">Εργαλεία-Αξεσουάρ</span>
+          <span class="category__desc">Δοχεία, ξυλάκια ανάδευσης, γυαλόχαρτα</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

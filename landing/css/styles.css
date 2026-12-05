@@ -1,0 +1,150 @@
+/* DIY Shop landing – hero + categories
+   Tokens first; change colours and sizes here. */
+:root {
+  --ink: #3f271c;          /* headings, body text */
+  --ink-soft: #5a3a2b;     /* secondary text */
+  --brand: #6e4331;        /* links, eyebrow, outlines */
+  --brand-strong: #7a4b36; /* primary button */
+  --sand: #efe5d8;         /* hero background / fade colour */
+  --sand-light: #f7f1e8;   /* page background */
+  --sand-tile: #eaddcd;    /* category tiles */
+  --line: #cdb9a8;
+
+  --header-h: 80px;
+  --gutter: 6%;
+  --hero-h: 720px;
+  --hero-img-w: 1080px;    /* = hero height × 1.5 (photo is 3:2) */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Manrope, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--sand-light);
+}
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { color: var(--ink); }
+
+/* ---------- Header: sticky, semi-transparent over the hero ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--header-h);
+  padding: 14px var(--gutter);
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand__logo { width: 52px; height: 52px; }
+.brand__name { font-family: "Dancing Script", cursive; font-size: 26px; color: var(--brand); }
+
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 16px; font-weight: 500; }
+.site-nav__link { padding: 12px 0; border-bottom: 2px solid transparent; }
+.site-nav__link.is-active { border-bottom-color: var(--brand); }
+.site-nav__cart { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+
+/* ---------- Hero ----------
+   Three background layers, top to bottom:
+   1. sand → transparent fade, same box as the photo, hides the photo's left edge
+   2. the photo, full height, anchored right
+   3. flat sand colour for everything left of the photo
+   The negative margin slides the hero under the sticky header. */
+.hero {
+  display: flex;
+  align-items: center;
+  height: var(--hero-h);
+  margin-top: calc(-1 * var(--header-h));
+  padding: 110px var(--gutter) 40px 10%;
+  background:
+    linear-gradient(90deg, var(--sand) 3%, rgba(239, 229, 216, 0) 38%) right bottom / var(--hero-img-w) 100% no-repeat,
+    url("../assets/hero.jpg") right bottom / auto 100% no-repeat,
+    var(--sand);
+}
+
+.hero__content { display: flex; flex-direction: column; gap: 24px; max-width: 520px; }
+.hero__eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: var(--brand); }
+.hero__title { margin: 0; font-size: 54px; line-height: 1.14; font-weight: 700; letter-spacing: -0.01em; }
+.hero__text { margin: 0; max-width: 440px; font-size: 18px; line-height: 1.65; color: var(--ink-soft); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero__perks { display: flex; flex-wrap: wrap; gap: 22px; margin: 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.hero__perks li { display: inline-flex; align-items: center; gap: 6px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.btn--primary { background: var(--brand-strong); border: 1.5px solid var(--brand-strong); color: #fff; box-shadow: 0 6px 14px rgba(63, 39, 28, 0.18); }
+.btn--primary:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn--secondary { background: rgba(255, 255, 255, 0.75); border: 1.5px solid var(--line); color: var(--brand); }
+.btn--secondary:hover { background: #fff; }
+
+/* ---------- Categories ---------- */
+.categories { padding: 64px var(--gutter) 80px; }
+.categories__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+.categories__title { margin: 0; font-size: 30px; font-weight: 700; }
+.categories__all { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; }
+
+.categories__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
+
+.category { display: flex; flex-direction: column; gap: 4px; }
+.category__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 10px;
+  padding: 18px;
+  background: var(--sand-tile);
+  border-radius: 22px;
+  transition: transform 0.2s ease;
+}
+.category:hover .category__tile { transform: translateY(-4px); }
+/* multiply drops the white backdrop of the product photos into the tile colour */
+.category__tile img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.category__name { font-size: 17px; font-weight: 700; color: var(--ink); }
+.category__desc { font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .categories__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero__title { font-size: 44px; }
+}
+
+@media (max-width: 860px) {
+  /* No room for text beside the photo: photo becomes a washed-out backdrop */
+  .hero {
+    height: auto;
+    min-height: 560px;
+    padding: calc(var(--header-h) + 48px) var(--gutter) 56px;
+    background:
+      linear-gradient(rgba(239, 229, 216, 0.86), rgba(239, 229, 216, 0.86)),
+      url("../assets/hero.jpg") 70% center / cover no-repeat;
+  }
+  .hero__title { font-size: 36px; }
+  .site-nav { gap: 18px; font-size: 15px; }
+}
+
+@media (max-width: 600px) {
+  .categories__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .brand__name { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category__tile { transition: none; }
+}
